@@ -1,13 +1,107 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Forecast App — Jaidel Flores (BSCS 3rd Year) */
+/* Pastel dashboard with glassy cards and friendly typography */
+
+:root {
+  --bg1: #ffeaf3;
+  --bg2: #f7e9ff;
+  --bg3: #fffdf2;
+  --text: #3a2a35;
+  --muted: #6f5b68;
+  --accent: #ff69b4;
+  --accent-2: #b889f8;
+  --card: rgba(255, 255, 255, 0.75);
+  --shadow: 0 10px 24px rgba(255, 105, 180, 0.22);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(120deg, rgba(255,255,255,0.7), rgba(255,245,249,0.7));
+  border-bottom: 1px solid rgba(255, 105, 180, 0.18);
+  z-index: 10;
+}
+
+.logo {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(160deg, #ffc8dc, #ffd5e6 50%, #e7d9ff);
+  box-shadow: var(--shadow);
+}
+
+.title { font-weight: 800; color: var(--accent); }
+
+.container { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.controls {
+  display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none; border-radius: 10px; padding: 10px 16px;
+  color: #fff; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 105, 180, 0.25);
+  transition: transform 120ms ease, box-shadow 160ms ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(184, 137, 248, 0.30); }
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 154, 194, 0.30);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+.item {
+  display: grid; gap: 6px;
+}
+.item h4 { margin: 0; font-size: 16px; }
+.meta { color: var(--muted); font-size: 14px; }
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700; font-size: 12px;
+  color: #fff;
+}
+.badge.reorder { background: linear-gradient(135deg, #ff5757, #ff69b4); }
+.badge.ok { background: linear-gradient(135deg, #6bd67b, #84e3a1); }
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 154, 194, 0.35);
+  background: linear-gradient(180deg, #fff, #ffeaf3);
+  color: var(--text);
+}
+
+.footer {
+  margin-top: 24px; padding: 16px; color: var(--muted);
+  border-top: 1px solid rgba(255, 105, 180, 0.18);
+  display: flex; justify-content: space-between; align-items: center;
 }
